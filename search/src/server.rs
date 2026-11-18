@@ -20,7 +20,10 @@ use std::{
     collections::HashMap,
     env,
     path::PathBuf,
-    sync::{Arc, Mutex, OnceLock},
+    sync::{
+        atomic::{AtomicUsize, Ordering},
+        Arc, Mutex, OnceLock,
+    },
     time::{Duration, Instant},
 };
 use tokio::sync::Semaphore;
@@ -36,6 +39,32 @@ pub struct App {
     pub total: RateLimit,
     /// One embedding at a time keeps memory flat on a small server.
     pub gate: Semaphore,
+    /// Searches waiting for the gate. Past MAX_WAITING, or after MAX_WAIT, a search is turned away at once
+    /// instead of queueing, so a burst can't pile up work the server will never catch up on.
+    pub waiting: AtomicUsize,
+}
+
+/// A search takes about 0.2 s, so 8 waiting is under 2 s of backlog.
+pub const MAX_WAITING: usize = 8;
+pub const MAX_WAIT: Duration = Duration::from_secs(4);
+
+/// Counts a search as waiting until dropped, including when the visitor disconnects mid-wait.
+struct Waiting<'a>(&'a AtomicUsize);
+
+impl<'a> Waiting<'a> {
+    fn join(count: &'a AtomicUsize) -> Option<Self> {
+        if count.fetch_add(1, Ordering::SeqCst) >= MAX_WAITING {
+            count.fetch_sub(1, Ordering::SeqCst);
+            return None;
+        }
+        Some(Self(count))
+    }
+}
+
+impl Drop for Waiting<'_> {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::SeqCst);
+    }
 }
 
 /// At most `per_window` searches per client in each window.
@@ -157,7 +186,19 @@ pub async fn search(State(app): State<Arc<App>>, headers: HeaderMap, Query(q): Q
     if app.model.get().is_none() {
         return no_store(fail(StatusCode::SERVICE_UNAVAILABLE, "Search is starting up. Try again in a minute."));
     }
-    let _permit = app.gate.acquire().await.expect("semaphore");
+    const BUSY: &str = "Search is busy right now. Try again in a moment.";
+    let Some(queued) = Waiting::join(&app.waiting) else {
+        eprintln!("search refused: queue full, visitor {who}");
+        return no_store(fail(StatusCode::SERVICE_UNAVAILABLE, BUSY));
+    };
+    let _permit = match tokio::time::timeout(MAX_WAIT, app.gate.acquire()).await {
+        Ok(permit) => permit.expect("semaphore"),
+        Err(_) => {
+            eprintln!("search refused: waited too long, visitor {who}");
+            return no_store(fail(StatusCode::SERVICE_UNAVAILABLE, BUSY));
+        }
+    };
+    drop(queued);
     let worker = app.clone();
     let result = tokio::task::spawn_blocking(move || {
         let t = Instant::now();
@@ -208,8 +249,9 @@ pub fn run() -> Result<()> {
         failed: OnceLock::new(),
         app_key,
         limits: RateLimit::new(env::var("SEARCHES_PER_MINUTE").ok().and_then(|v| v.parse().ok()).unwrap_or(30), Duration::from_secs(60)),
-        total: RateLimit::new(env::var("ALL_SEARCHES_PER_MINUTE").ok().and_then(|v| v.parse().ok()).unwrap_or(300), Duration::from_secs(60)),
+        total: RateLimit::new(env::var("ALL_SEARCHES_PER_MINUTE").ok().and_then(|v| v.parse().ok()).unwrap_or(120), Duration::from_secs(60)),
         gate: Semaphore::new(1),
+        waiting: AtomicUsize::new(0),
     });
     let loader = app.clone();
     std::thread::spawn(move || {
@@ -250,6 +292,17 @@ mod tests {
         assert!(!limit.allow("a", t));
         assert!(limit.allow("b", t), "other visitors are unaffected");
         assert!(limit.allow("a", t + Duration::from_secs(61)));
+    }
+
+    #[test]
+    fn waiting_is_capped_and_released() {
+        let count = AtomicUsize::new(0);
+        let held: Vec<_> = (0..MAX_WAITING).map(|_| Waiting::join(&count).expect("room")).collect();
+        assert!(Waiting::join(&count).is_none(), "full queue turns searches away");
+        assert_eq!(count.load(Ordering::SeqCst), MAX_WAITING);
+        drop(held);
+        assert_eq!(count.load(Ordering::SeqCst), 0);
+        assert!(Waiting::join(&count).is_some());
     }
 
     #[test]

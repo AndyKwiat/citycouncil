@@ -21,9 +21,12 @@ async function search(request, env, ctx, url) {
   // Only the parameters the API knows, in a fixed order, so identical searches share one cache entry.
   const upstream = new URL('/search', env.API_ORIGIN);
   for (const name of PARAMS) {
-    const value = url.searchParams.get(name);
+    let value = url.searchParams.get(name);
+    // Searches that differ only in case or spacing share one cache entry (and cost the server nothing).
+    if (name === 'q' && value) value = value.replace(/\s+/g, ' ').trim().toLowerCase();
     if (value) upstream.searchParams.set(name, value.slice(0, 300));
   }
+  if (!upstream.searchParams.get('q')) return json({ error: 'Type something to search for.' }, 400);
   const cacheKey = new Request('https://cache.cityhallvotes.ca' + upstream.pathname + upstream.search);
   const cache = caches.default;
   const hit = await cache.match(cacheKey);

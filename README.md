@@ -90,7 +90,7 @@ calls `/api/search` on its own domain; the Worker passes that to the search API 
   `radify env-set api-citycouncil APP_KEY=...` (then `radify restart api-citycouncil`) and
   `npx wrangler@4 secret put APP_KEY --config cf/wrangler.jsonc`.
 - **Limits:** about 15 new searches a minute per visitor at Cloudflare, then 30 a minute per visitor and 300 a minute
-  in total at the server (`SEARCHES_PER_MINUTE`, `ALL_SEARCHES_PER_MINUTE`), with one search computed at a time.
+  in total at the server (`SEARCHES_PER_MINUTE`, default 30; `ALL_SEARCHES_PER_MINUTE`, default 120), with one search computed at a time; when more than 8 are waiting, or one waits over 4 s, the server answers 503 "busy" at once instead of queueing.
 - **Logs:** the server logs one line per search, with a short hashed visitor id instead of the IP address:
   `radify logs api-citycouncil --since -1d --grep "search q="`. Searches answered from Cloudflare's cache never
   reach the server; those appear in the Cloudflare dashboard under Workers & Pages, cityhallvotes, Logs (kept 3 days).
