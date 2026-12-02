@@ -14,7 +14,7 @@ https://cityhallvotes.ca/ (Guelph at /guelph/; more councils planned in docs/mul
 | Path | What |
 |---|---|
 | `pipeline.py` | Every data step (calendar, documents, minutes parsing and vote audit, transcripts, summaries), plus both deploys. CLI: `calendar`, `process`, `build`, `deploy`, `search-index`, `search-deploy`. |
-| `build.py`, `build_root.py` | Render each council's data into `site/<slug>/`, plus the landing page, all-councils search and `_redirects` at `site/`. |
+| `build.py`, `build_root.py` | Render each council's data into `site/<slug>/`, plus the council list (`cities.html`; `/` redirects to Guelph), all-councils search and `_redirects` at `site/`. |
 | `analysis.py` | Voting groups (MDS plus hierarchical clustering) and communities (Louvain). |
 | `alliance_network.py/.js`, `search_page.py` | Page sections with their own data, markup and script. New visualizations follow this shape. |
 | `search_index.py` | Cuts meetings into search passages for the Rust indexer. |

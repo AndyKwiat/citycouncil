@@ -8,23 +8,24 @@ KINDS = [("summary", "Summaries"), ("vote", "Votes"), ("minutes", "Minutes"), ("
 
 CSS = """
 .sr-form{display:flex;gap:8px;margin:0 0 12px}
-.sr-form input[type=search]{flex:1;min-width:0;font:inherit;font-size:17px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.sr-form input[type=search]{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 13px;border:2px solid var(--ink);border-radius:5px;background:var(--panel);color:var(--ink)}
 .sr-form input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px}
-.sr-form button,.sr-mini button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;background:var(--accent);color:var(--panel);cursor:pointer}
+.sr-form button,.sr-mini button{font:inherit;font-weight:700;border:0;border-radius:5px;padding:9px 18px;background:var(--ink);color:#fff;cursor:pointer;transition:background .12s}.sr-form button:hover{background:var(--accent)}
+header.top .sr-mini button{background:var(--pop);color:var(--ink)}header.top .sr-mini button:hover{background:#fff}
 .sr-filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14.5px;margin-bottom:18px}
 .sr-filters label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .sr-filters select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--panel);color:var(--ink)}
 .sr-status{color:var(--muted);font-size:14.5px;margin:0 0 12px;min-height:1.4em}
 .sr-hit{padding:14px 0;border-top:1px solid var(--line)}
 .sr-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:3px}
-.sr-kind{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
-.sr-kind.vote{background:var(--warn-soft);color:var(--warn)}
-.sr-hit a.t{font:600 18px/1.35 var(--serif);text-decoration:none}.sr-hit a.t:hover{text-decoration:underline}
+.sr-kind{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:1px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.sr-kind.vote{background:var(--pop);color:var(--ink)}
+.sr-hit a.t{font:700 19px/1.3 var(--serif);text-decoration:none}.sr-hit a.t:hover{text-decoration:underline}
 .sr-hit p{margin:4px 0 0;font-size:15px;line-height:1.55}.sr-hit mark{background:var(--mark);color:inherit;border-radius:2px}
 .sr-label{font-weight:600;color:var(--ink)}.sr-exact{font-size:12px}
 .sr-weak{background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:14.5px;margin-bottom:6px}
-.sr-mini{display:flex;gap:6px;margin-top:14px;max-width:460px}
-.sr-mini input{flex:1;min-width:0;font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.sr-mini{display:flex;gap:6px;margin-top:18px;max-width:480px}
+.sr-mini input{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 11px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
 .sr-mini button{padding:7px 14px}
 .sr-body{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px}
 .sr-where{display:inline-flex;flex-wrap:wrap;gap:8px 16px}.sr-council{font-weight:600;color:var(--accent)}
@@ -145,7 +146,7 @@ def page_body(years, city=None):
         back, title = '<a href="index.html">&larr; All meetings</a>', "Search council records"
     else:
         where = "".join(f'<label><input type="checkbox" id="sr-c-{s}" checked> {e(n)}</label>' for s, n in names.items()) if len(names) > 1 else ""
-        back, title = '<a href="index.html">&larr; All councils</a>', "Search every council"
+        back, title = '<a href="cities.html">&larr; All councils</a>', "Search every council"
     return f"""
 <header class="top"><div class="eyebrow">{back}</div>
 <h1>{title}</h1>

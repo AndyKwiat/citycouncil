@@ -19,7 +19,7 @@ To deploy, copy `.env.example` to `.env` (untracked) and fill in your hosts and 
 Mac, `tools/launchd/install.sh` writes a launchd agent for this checkout (it doesn't load it).
 
 - `pipeline.py` does the work: calendar, documents, minutes parsing, transcripts, summaries, deploy.
-- `build.py` renders `data/<slug>/raw/<key>/` into `site/<slug>/`; `build_root.py` writes the landing page at `/`.
+- `build.py` renders `data/<slug>/raw/<key>/` into `site/<slug>/`; `build_root.py` writes the council list at `/cities` and sends `/` to Guelph (`DEFAULT`).
 - Each council is set up in `cities/<slug>/city.json`. `pipeline.py` takes `--city <slug>` (default `guelph`).
 - `admin.py` and `admin.html` are the panel and its one-at-a-time job runner.
 - Two deploys: the website goes to Cloudflare (`pipeline.py deploy`), and the search API to radify
@@ -58,7 +58,7 @@ The top of the councillors page. `alliance_network.py` prepares the data and mar
 
 ## Hosting on Cloudflare
 
-The site is public at https://cityhallvotes.ca/; each council is at `/<slug>/` and `/` is the landing page. `pipeline.py deploy`
+The site is public at https://cityhallvotes.ca/; each council is at `/<slug>/` and `/` redirects to `/guelph/`, and `/cities` lists every council (linked as "Other cities" from each page). `pipeline.py deploy`
 (the panel's Deploy button) copies `site/` to `state/cf/dist/` and runs `wrangler deploy` with `cf/wrangler.jsonc`.
 
 - **Static:** every page, image and stylesheet is a Cloudflare static asset, served free with no code running.

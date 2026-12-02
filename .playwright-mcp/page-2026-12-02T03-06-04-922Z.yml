@@ -1,0 +1,402 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e3]:
+    - navigation [ref=f5e4]:
+      - link "City Hall Votes" [ref=f5e5] [cursor=pointer]:
+        - /url: ./
+      - link "Other cities →" [ref=f5e6] [cursor=pointer]:
+        - /url: ../cities.html
+    - link "← All meetings" [ref=f5e8] [cursor=pointer]:
+      - /url: index.html
+    - heading "Who votes with whom" [level=1] [ref=f5e9]
+    - paragraph [ref=f5e10]: Three ways to explore how council members vote together. All of them count only the 235 recorded votes that were not unanimous, from 154 meetings.
+    - navigation "Which meetings" [ref=f5e11]:
+      - link "All votes" [ref=f5e12] [cursor=pointer]:
+        - /url: councillors.html
+      - link "Council only" [ref=f5e13] [cursor=pointer]:
+        - /url: councillors-council.html
+      - link "Committees only" [ref=f5e14] [cursor=pointer]:
+        - /url: councillors-committee.html
+  - region "Voting Alliance Network" [ref=f5e15]:
+    - heading "Voting Alliance Network" [level=2] [ref=f5e16]
+    - paragraph [ref=f5e17]: Councillors are connected based on how frequently they voted the same way on votes both attended. Thicker lines indicate stronger agreement, while colours represent groups identified through voting-pattern analysis. These groups reflect observed voting similarities, not necessarily political affiliations.
+    - generic [ref=f5e18]:
+      - generic [ref=f5e19]:
+        - text: Show agreement of at least
+        - slider "Show agreement of at least 75%" [ref=f5e20]: "75"
+        - generic [ref=f5e21]: 75%
+      - generic [ref=f5e22]:
+        - text: Councillor
+        - combobox "Councillor" [ref=f5e23]:
+          - option "Choose…" [selected]
+          - option "Phil Allt"
+          - option "Christine Billings"
+          - option "Linda Busuttil"
+          - option "Leanne Caron"
+          - option "Erin Caton"
+          - option "Ken Yee Chew"
+          - option "Cathy Downer"
+          - option "Dan Gibson"
+          - option "Rodrigo Goller"
+          - option "Mayor Cam Guthrie"
+          - option "Katherine Hauser"
+          - option "Carly Klassen"
+          - option "Dominique O'Rourke"
+          - option "Michele Richardson"
+      - generic [ref=f5e24]:
+        - text: Node size
+        - combobox "Node size" [ref=f5e25]:
+          - option "Uniform" [selected]
+          - option "Average agreement"
+          - option "Weighted connectivity"
+      - generic [ref=f5e26]:
+        - checkbox "Community colours" [checked] [ref=f5e27]
+        - text: Community colours
+    - group "Network of council members. Lines join pairs by how often they agree. The table further down this page has every number." [ref=f5e29]:
+      - generic [ref=f5e30]:
+        - generic [ref=f5e32]:
+          - generic [ref=f5e33] [cursor=pointer]
+          - generic [ref=f5e34] [cursor=pointer]
+          - generic [ref=f5e35] [cursor=pointer]
+          - generic [ref=f5e36] [cursor=pointer]
+          - generic [ref=f5e37] [cursor=pointer]
+          - generic [ref=f5e38] [cursor=pointer]
+          - generic [ref=f5e39] [cursor=pointer]
+          - generic [ref=f5e40] [cursor=pointer]
+          - generic [ref=f5e41] [cursor=pointer]
+          - generic [ref=f5e42] [cursor=pointer]
+          - generic [ref=f5e43] [cursor=pointer]
+          - generic [ref=f5e44] [cursor=pointer]
+          - generic [ref=f5e45] [cursor=pointer]
+          - generic [ref=f5e46] [cursor=pointer]
+        - generic [ref=f5e47]:
+          - button "Phil Allt. Community 1. Average agreement 54%." [ref=f5e48] [cursor=pointer]:
+            - generic: Allt
+          - button "Christine Billings. Community 2. Average agreement 58%." [ref=f5e50] [cursor=pointer]:
+            - generic: Billings
+          - button "Linda Busuttil. Community 1. Average agreement 64%." [ref=f5e52] [cursor=pointer]:
+            - generic: Busuttil
+          - button "Leanne Caron. Community 1. Average agreement 60%." [ref=f5e54] [cursor=pointer]:
+            - generic: Caron
+          - button "Erin Caton. Community 1. Average agreement 57%." [ref=f5e56] [cursor=pointer]:
+            - generic: Caton
+          - button "Ken Yee Chew. Community 2. Average agreement 64%." [ref=f5e58] [cursor=pointer]:
+            - generic: Chew
+          - button "Cathy Downer. Community 1. Average agreement 66%." [ref=f5e60] [cursor=pointer]:
+            - generic: Downer
+          - button "Dan Gibson. Community 2. Average agreement 57%." [ref=f5e62] [cursor=pointer]:
+            - generic: Gibson
+          - button "Rodrigo Goller. Community 2. Average agreement 62%." [ref=f5e64] [cursor=pointer]:
+            - generic: Goller
+          - button "Katherine Hauser. Community 1. Average agreement 64%." [ref=f5e66] [cursor=pointer]:
+            - generic: Hauser
+          - button "Carly Klassen. Community 1. Average agreement 68%." [ref=f5e68] [cursor=pointer]:
+            - generic: Klassen
+          - button "Mayor Cam Guthrie, the mayor. Community 2. Average agreement 60%." [ref=f5e70] [cursor=pointer]:
+            - generic: Guthrie (Mayor)
+          - button "Dominique O'Rourke. Community 2. Average agreement 69%." [ref=f5e73] [cursor=pointer]:
+            - generic: O'Rourke
+          - button "Michele Richardson. Community 2. Average agreement 65%." [ref=f5e75] [cursor=pointer]:
+            - generic: Richardson
+    - generic [ref=f5e77]:
+      - button "Zoom in" [ref=f5e78] [cursor=pointer]: +
+      - button "Zoom out" [ref=f5e79] [cursor=pointer]: −
+      - button "Reset view" [ref=f5e80] [cursor=pointer]
+      - button "Freeze layout" [ref=f5e81] [cursor=pointer]
+      - generic [ref=f5e82]: 14 of 90 pairs shown
+      - button "PNG" [ref=f5e83] [cursor=pointer]
+      - button "SVG" [ref=f5e84] [cursor=pointer]
+      - button "CSV" [ref=f5e85] [cursor=pointer]
+    - generic [ref=f5e86]:
+      - generic [ref=f5e87]: Community 1
+      - generic [ref=f5e89]: Community 2
+      - generic [ref=f5e91]: Mayor
+      - generic [ref=f5e93]: 31%
+      - generic [ref=f5e95]: 75%
+      - generic [ref=f5e97]: 87%
+      - generic [ref=f5e99]: All circles the same size
+    - generic [ref=f5e100]:
+      - generic [ref=f5e101]:
+        - generic [ref=f5e102]: 62%
+        - generic [ref=f5e103]: average agreement across all pairs
+      - generic [ref=f5e104]:
+        - generic [ref=f5e105]: 87%
+        - generic [ref=f5e106]: "strongest: Katherine Hauser & Carly Klassen"
+      - generic [ref=f5e107]:
+        - generic [ref=f5e108]: 31%
+        - generic [ref=f5e109]: "weakest: Phil Allt & Christine Billings"
+      - generic [ref=f5e110]:
+        - generic [ref=f5e111]: "2"
+        - generic [ref=f5e112]: communities detected
+      - generic [ref=f5e113]:
+        - generic [ref=f5e114]: "2"
+        - generic [ref=f5e115]: "in bridging positions: Rodrigo Goller, Dominique O'Rourke"
+    - generic [ref=f5e116]:
+      - heading "Strongest alliances" [level=3] [ref=f5e117]
+      - generic [ref=f5e118]:
+        - generic [ref=f5e119]: Katherine Hauser & Carly Klassen
+        - generic [ref=f5e120]: 87% (52 of 60)
+      - generic [ref=f5e121]:
+        - generic [ref=f5e122]: Dominique O'Rourke & Michele Richardson
+        - generic [ref=f5e123]: 85% (99 of 117)
+      - generic [ref=f5e124]:
+        - generic [ref=f5e125]: Ken Yee Chew & Dominique O'Rourke
+        - generic [ref=f5e126]: 83% (94 of 113)
+      - generic [ref=f5e127]:
+        - generic [ref=f5e128]: Christine Billings & Dan Gibson
+        - generic [ref=f5e129]: 81% (172 of 212)
+      - generic [ref=f5e130]:
+        - generic [ref=f5e131]: Ken Yee Chew & Dan Gibson
+        - generic [ref=f5e132]: 81% (167 of 207)
+      - paragraph [ref=f5e133]: Select a councillor in the graph or the menu above for their full record. Select empty space to clear it.
+    - group [ref=f5e134]:
+      - generic "How this network is built" [ref=f5e135] [cursor=pointer]
+  - heading "Agreement circle" [level=2] [ref=f5e136]
+  - paragraph [ref=f5e137]: The thicker the line, the larger the share of votes on which two council members voted the same way.
+  - group "Circle of 14 council members joined by curved lines. Line thickness shows the share of contested votes each pair agreed on. The table below has every number." [ref=f5e138]:
+    - generic [ref=f5e229]:
+      - generic [ref=f5e230] [cursor=pointer]
+      - generic [ref=f5e231] [cursor=pointer]
+      - generic [ref=f5e232] [cursor=pointer]
+      - generic [ref=f5e233] [cursor=pointer]
+      - generic [ref=f5e234] [cursor=pointer]
+      - generic [ref=f5e235] [cursor=pointer]
+      - generic [ref=f5e236] [cursor=pointer]
+      - generic [ref=f5e237] [cursor=pointer]
+      - generic [ref=f5e238] [cursor=pointer]
+      - generic [ref=f5e239] [cursor=pointer]
+      - generic [ref=f5e240] [cursor=pointer]
+      - generic [ref=f5e241] [cursor=pointer]
+      - generic [ref=f5e242] [cursor=pointer]
+      - generic [ref=f5e243] [cursor=pointer]
+      - generic [ref=f5e244] [cursor=pointer]
+      - generic [ref=f5e245] [cursor=pointer]
+      - generic [ref=f5e246] [cursor=pointer]
+      - generic [ref=f5e247] [cursor=pointer]
+      - generic [ref=f5e248] [cursor=pointer]
+      - generic [ref=f5e249] [cursor=pointer]
+      - generic [ref=f5e250] [cursor=pointer]
+      - generic [ref=f5e251] [cursor=pointer]
+      - generic [ref=f5e252] [cursor=pointer]
+      - generic [ref=f5e253] [cursor=pointer]
+      - generic [ref=f5e254] [cursor=pointer]
+      - generic [ref=f5e255] [cursor=pointer]
+      - generic [ref=f5e256] [cursor=pointer]
+      - generic [ref=f5e257] [cursor=pointer]
+      - generic [ref=f5e258] [cursor=pointer]
+      - generic [ref=f5e259] [cursor=pointer]
+      - generic [ref=f5e260] [cursor=pointer]
+      - generic [ref=f5e261] [cursor=pointer]
+      - generic [ref=f5e262] [cursor=pointer]
+      - generic [ref=f5e263] [cursor=pointer]
+      - generic [ref=f5e264] [cursor=pointer]
+      - generic [ref=f5e265] [cursor=pointer]
+      - generic [ref=f5e266] [cursor=pointer]
+      - generic [ref=f5e267] [cursor=pointer]
+      - generic [ref=f5e268] [cursor=pointer]
+      - generic [ref=f5e269] [cursor=pointer]
+      - generic [ref=f5e270] [cursor=pointer]
+      - generic [ref=f5e271] [cursor=pointer]
+      - generic [ref=f5e272] [cursor=pointer]
+      - generic [ref=f5e273] [cursor=pointer]
+      - generic [ref=f5e274] [cursor=pointer]
+      - generic [ref=f5e275] [cursor=pointer]
+      - generic [ref=f5e276] [cursor=pointer]
+      - generic [ref=f5e277] [cursor=pointer]
+      - generic [ref=f5e278] [cursor=pointer]
+      - generic [ref=f5e279] [cursor=pointer]
+      - generic [ref=f5e280] [cursor=pointer]
+      - generic [ref=f5e281] [cursor=pointer]
+      - generic [ref=f5e282] [cursor=pointer]
+      - generic [ref=f5e283] [cursor=pointer]
+      - generic [ref=f5e284] [cursor=pointer]
+      - generic [ref=f5e285] [cursor=pointer]
+      - generic [ref=f5e286] [cursor=pointer]
+      - generic [ref=f5e287] [cursor=pointer]
+      - generic [ref=f5e288] [cursor=pointer]
+      - generic [ref=f5e289] [cursor=pointer]
+      - generic [ref=f5e290] [cursor=pointer]
+      - generic [ref=f5e291] [cursor=pointer]
+      - generic [ref=f5e292] [cursor=pointer]
+      - generic [ref=f5e293] [cursor=pointer]
+      - generic [ref=f5e294] [cursor=pointer]
+      - generic [ref=f5e295] [cursor=pointer]
+      - generic [ref=f5e296] [cursor=pointer]
+      - generic [ref=f5e297] [cursor=pointer]
+      - generic [ref=f5e298] [cursor=pointer]
+      - generic [ref=f5e299] [cursor=pointer]
+      - generic [ref=f5e300] [cursor=pointer]
+      - generic [ref=f5e301] [cursor=pointer]
+      - generic [ref=f5e302] [cursor=pointer]
+      - generic [ref=f5e303] [cursor=pointer]
+      - generic [ref=f5e304] [cursor=pointer]
+      - generic [ref=f5e305] [cursor=pointer]
+      - generic [ref=f5e306] [cursor=pointer]
+      - generic [ref=f5e307] [cursor=pointer]
+      - generic [ref=f5e308] [cursor=pointer]
+      - generic [ref=f5e309] [cursor=pointer]
+      - generic [ref=f5e310] [cursor=pointer]
+      - generic [ref=f5e311] [cursor=pointer]
+      - generic [ref=f5e312] [cursor=pointer]
+      - generic [ref=f5e313] [cursor=pointer]
+      - generic [ref=f5e314] [cursor=pointer]
+      - generic [ref=f5e315] [cursor=pointer]
+      - generic [ref=f5e316] [cursor=pointer]
+      - generic [ref=f5e317] [cursor=pointer]
+      - generic [ref=f5e318] [cursor=pointer]
+    - generic [ref=f5e319]:
+      - button "Mayor Cam Guthrie. Agreed most with Ken Yee Chew, 79% of the time, and least with Phil Allt, 31%." [ref=f5e320] [cursor=pointer]:
+        - generic [ref=f5e323]: Mayor CamGuthrie
+      - button "Christine Billings. Agreed most with Dan Gibson, 81% of the time, and least with Phil Allt, 31%." [ref=f5e324] [cursor=pointer]:
+        - generic [ref=f5e327]: ChristineBillings
+      - button "Dan Gibson. Agreed most with Christine Billings, 81% of the time, and least with Phil Allt, 31%." [ref=f5e328] [cursor=pointer]:
+        - generic [ref=f5e331]: DanGibson
+      - button "Ken Yee Chew. Agreed most with Dominique O'Rourke, 83% of the time, and least with Phil Allt, 37%." [ref=f5e332] [cursor=pointer]:
+        - generic [ref=f5e335]: Ken YeeChew
+      - button "Rodrigo Goller. Agreed most with Carly Klassen, 73% of the time, and least with Phil Allt, 48%." [ref=f5e336] [cursor=pointer]:
+        - generic [ref=f5e339]: RodrigoGoller
+      - button "Carly Klassen. Agreed most with Katherine Hauser, 87% of the time, and least with Dan Gibson, 54%." [ref=f5e340] [cursor=pointer]:
+        - generic [ref=f5e343]: CarlyKlassen
+      - button "Katherine Hauser. Agreed most with Carly Klassen, 87% of the time, and least with Christine Billings, 50%." [ref=f5e344] [cursor=pointer]:
+        - generic [ref=f5e347]: KatherineHauser
+      - button "Cathy Downer. Agreed most with Carly Klassen, 81% of the time, and least with Dan Gibson, 48%." [ref=f5e348] [cursor=pointer]:
+        - generic [ref=f5e351]: CathyDowner
+      - button "Leanne Caron. Agreed most with Cathy Downer, 80% of the time, and least with Dan Gibson, 39%." [ref=f5e352] [cursor=pointer]:
+        - generic [ref=f5e355]: LeanneCaron
+      - button "Phil Allt. Agreed most with Leanne Caron, 79% of the time, and least with Christine Billings, 31%." [ref=f5e356] [cursor=pointer]:
+        - generic [ref=f5e359]: PhilAllt
+      - button "Erin Caton. Agreed most with Phil Allt, 76% of the time, and least with Dan Gibson, 39%." [ref=f5e360] [cursor=pointer]:
+        - generic [ref=f5e363]: ErinCaton
+      - button "Linda Busuttil. Agreed most with Phil Allt, 75% of the time, and least with Christine Billings, 49%." [ref=f5e364] [cursor=pointer]:
+        - generic [ref=f5e367]: LindaBusuttil
+      - button "Dominique O'Rourke. Agreed most with Michele Richardson, 85% of the time, and least with Phil Allt, 53%." [ref=f5e368] [cursor=pointer]:
+        - generic [ref=f5e371]: DominiqueO'Rourke
+      - button "Michele Richardson. Agreed most with Dominique O'Rourke, 85% of the time, and least with Phil Allt, 46%." [ref=f5e372] [cursor=pointer]:
+        - generic [ref=f5e375]: MicheleRichardson
+  - generic [ref=f5e376]:
+    - generic [ref=f5e377]: 31%
+    - generic [ref=f5e379]: 59%
+    - generic [ref=f5e381]: 87%
+    - generic [ref=f5e383]: of votes in agreement
+  - generic [ref=f5e384]:
+    - paragraph [ref=f5e385]: Select a name to see only their lines, or select a line for its count.
+    - generic [ref=f5e386]:
+      - generic [ref=f5e387]:
+        - heading "Agreed most" [level=3] [ref=f5e388]
+        - generic [ref=f5e389]:
+          - generic [ref=f5e390]: Katherine Hauser & Carly Klassen
+          - generic [ref=f5e391]: 87% (52 of 60)
+        - generic [ref=f5e392]:
+          - generic [ref=f5e393]: Dominique O'Rourke & Michele Richardson
+          - generic [ref=f5e394]: 85% (99 of 117)
+        - generic [ref=f5e395]:
+          - generic [ref=f5e396]: Ken Yee Chew & Dominique O'Rourke
+          - generic [ref=f5e397]: 83% (94 of 113)
+        - generic [ref=f5e398]:
+          - generic [ref=f5e399]: Christine Billings & Dan Gibson
+          - generic [ref=f5e400]: 81% (172 of 212)
+        - generic [ref=f5e401]:
+          - generic [ref=f5e402]: Ken Yee Chew & Dan Gibson
+          - generic [ref=f5e403]: 81% (167 of 207)
+        - generic [ref=f5e404]:
+          - generic [ref=f5e405]: Cathy Downer & Carly Klassen
+          - generic [ref=f5e406]: 81% (167 of 207)
+      - generic [ref=f5e407]:
+        - heading "Agreed least" [level=3] [ref=f5e408]
+        - generic [ref=f5e409]:
+          - generic [ref=f5e410]: Phil Allt & Christine Billings
+          - generic [ref=f5e411]: 31% (68 of 221)
+        - generic [ref=f5e412]:
+          - generic [ref=f5e413]: Phil Allt & Dan Gibson
+          - generic [ref=f5e414]: 31% (65 of 211)
+        - generic [ref=f5e415]:
+          - generic [ref=f5e416]: Phil Allt & Mayor Cam Guthrie
+          - generic [ref=f5e417]: 31% (70 of 224)
+        - generic [ref=f5e418]:
+          - generic [ref=f5e419]: Phil Allt & Ken Yee Chew
+          - generic [ref=f5e420]: 37% (78 of 212)
+        - generic [ref=f5e421]:
+          - generic [ref=f5e422]: Leanne Caron & Dan Gibson
+          - generic [ref=f5e423]: 39% (82 of 211)
+  - heading "Voting groups" [level=2] [ref=f5e424]
+  - paragraph [ref=f5e425]: Each portrait is a council member. The closer two portraits are, the more often those two voted the same way. Hover over or select someone to see how often they agreed with each colleague, as a percentage of these votes that both attended. The groups agree with each other on only 49% of these votes.
+  - group "Map of council members placed by how similarly they vote. The group lists below name everyone." [ref=f5e426]:
+    - generic [ref=f5e427]: Group A
+    - generic [ref=f5e428]: Group B
+    - img "Phil Allt. Group A" [ref=f5e429] [cursor=pointer]:
+      - generic [ref=f5e432]: Allt
+    - img "Christine Billings. Group B" [ref=f5e433] [cursor=pointer]:
+      - generic [ref=f5e436]: Billings
+    - img "Linda Busuttil. Group A" [ref=f5e437] [cursor=pointer]:
+      - generic [ref=f5e440]: Busuttil
+    - img "Leanne Caron. Group A" [ref=f5e441] [cursor=pointer]:
+      - generic [ref=f5e444]: Caron
+    - img "Erin Caton. Group A" [ref=f5e445] [cursor=pointer]:
+      - generic [ref=f5e448]: Caton
+    - img "Ken Yee Chew. Group B" [ref=f5e449] [cursor=pointer]:
+      - generic [ref=f5e452]: Chew
+    - img "Cathy Downer. Group A" [ref=f5e453] [cursor=pointer]:
+      - generic [ref=f5e456]: Downer
+    - img "Dan Gibson. Group B" [ref=f5e457] [cursor=pointer]:
+      - generic [ref=f5e460]: Gibson
+    - img "Rodrigo Goller. Between the groups" [ref=f5e461] [cursor=pointer]:
+      - generic [ref=f5e464]: Goller
+    - img "Katherine Hauser. Group A" [ref=f5e465] [cursor=pointer]:
+      - generic [ref=f5e468]: Hauser
+    - img "Carly Klassen. Group A" [ref=f5e469] [cursor=pointer]:
+      - generic [ref=f5e472]: Klassen
+    - img "Mayor Cam Guthrie. Group B" [ref=f5e473] [cursor=pointer]:
+      - generic [ref=f5e476]: Guthrie
+    - img "Dominique O'Rourke. Between the groups" [ref=f5e477] [cursor=pointer]:
+      - generic [ref=f5e480]: O'Rourke
+    - img "Michele Richardson. Group B" [ref=f5e481] [cursor=pointer]:
+      - generic [ref=f5e484]: Richardson
+  - generic [ref=f5e485]:
+    - generic [ref=f5e486]:
+      - heading "Group A" [level=3] [ref=f5e487]
+      - paragraph [ref=f5e489]: Agree with each other on 72% of these votes. Carly Klassen fits this group least firmly.
+      - generic [ref=f5e490]: Phil Allt
+      - generic [ref=f5e491]: Leanne Caron
+      - generic [ref=f5e492]: Erin Caton
+      - generic [ref=f5e493]: Linda Busuttil
+      - generic [ref=f5e494]: Cathy Downer
+      - generic [ref=f5e495]: Carly Klassen
+      - generic [ref=f5e496]: Katherine Hauser
+    - generic [ref=f5e497]:
+      - heading "Group B" [level=3] [ref=f5e498]
+      - paragraph [ref=f5e500]: Agree with each other on 76% of these votes.
+      - generic [ref=f5e501]: Christine Billings
+      - generic [ref=f5e502]: Dan Gibson
+      - generic [ref=f5e503]: Ken Yee Chew
+      - generic [ref=f5e504]: Michele Richardson
+      - generic [ref=f5e505]: Mayor Cam Guthrie
+    - generic [ref=f5e506]:
+      - heading "Between the groups" [level=3] [ref=f5e507]
+      - paragraph [ref=f5e509]: About as close to one group as the other.
+      - generic [ref=f5e510]: Rodrigo Goller
+      - generic [ref=f5e511]: Dominique O'Rourke
+  - group [ref=f5e512]:
+    - generic "How the groups were found" [ref=f5e513] [cursor=pointer]
+  - heading "The numbers" [level=2] [ref=f5e514]
+  - group [ref=f5e515]:
+    - generic "Every pair, as a table" [ref=f5e516] [cursor=pointer]
+  - group [ref=f5e517]:
+    - generic "The 235 votes counted" [ref=f5e518] [cursor=pointer]
+  - contentinfo [ref=f5e519]:
+    - text: "Two people agree when both vote for or both vote against, whichever side wins. A member who missed a vote is left out of it, so pairs shared between 60 and 231 of these votes. Not everyone served the whole time: Dominique O'Rourke took part in 122 of them; Katherine Hauser took part in 66 of them. Katherine Hauser and Dominique O'Rourke never voted together, so there is no line between them. People who often agree are placed next to each other around the circle; the placement has no other meaning. Amendments and separate clauses each count as a vote, so one issue can weigh heavily. Line thickness grows faster than the percentage, to make differences easier to see. Votes come from the city's minutes. Names and photos are from the"
+    - link "City of Guelph" [ref=f5e520] [cursor=pointer]:
+      - /url: https://guelph.ca/city-government/mayor-and-council/city-council/
+    - text: ". Dominique O'Rourke's photo: Mphallett, CC0, via Wikimedia Commons."
+  - contentinfo [ref=f5e521]:
+    - paragraph [ref=f5e522]:
+      - text: "This site is produced automatically. Summaries and transcripts are generated by software from the official minutes and meeting recordings, with no human review, so they can contain mistakes: misheard words, missing context or the wrong emphasis. Vote results and names come directly from the official minutes, but always check the"
+      - link "official record" [ref=f5e523] [cursor=pointer]:
+        - /url: https://pub-guelph.escribemeetings.com
+      - text: before relying on anything here. cityhallvotes.ca is independent and not affiliated with the City of Guelph.
+    - paragraph [ref=f5e524]:
+      - text: "Photo:"
+      - link "Basilica of Our Lady Immaculate, Guelph" [ref=f5e525] [cursor=pointer]:
+        - /url: https://commons.wikimedia.org/wiki/File:Basilica_of_Our_Lady_Immaculate,_Guelph_-_Frontal_view.jpg
+      - text: by Maksim Sokolov (maxergon.com),
+      - link "CC BY-SA 4.0" [ref=f5e526] [cursor=pointer]:
+        - /url: https://creativecommons.org/licenses/by-sa/4.0/
+      - text: ", via Wikimedia Commons; tinted for this site and shared under the same licence."
