@@ -18,3 +18,4 @@ data/*/raw/*/tmp*/
 search/.cargo/config.toml
 # Machine-specific deploy settings; see .env.example
 .env
+.playwright-mcp/
